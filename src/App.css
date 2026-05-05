@@ -1,0 +1,87 @@
+.game {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.game__container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #1a1a2e;
+  width: 100%;
+}
+
+.game__title {
+  color: #fff;
+  margin-bottom: 30px;
+  font-size: 2rem;
+}
+
+.game__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  max-width: 900px;
+}
+
+.card {
+  width: 100px;
+  height: 100px;
+  perspective: 600px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.card__inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+}
+
+.card--flipped .card__inner {
+  transform: rotateY(180deg);
+}
+
+.card__front,
+.card__back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  border: 2px solid #2a2a4a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  box-sizing: border-box;
+}
+
+.card__front {
+  background-color: #4a4a6a;
+  color: #fff;
+}
+
+.card__back {
+  background-color: #6a4a9a;
+  transform: rotateY(180deg);
+}
+
+.win-dialog {
+  height: 500px;
+  width: 500px;
+}
+
+.win-dialog__content {
+  height: 100%;
+  width: 100%;
+  user-select: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
